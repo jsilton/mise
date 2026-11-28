@@ -19,3 +19,13 @@ task-specific constraints remain controlling.
 Adopted coordination reference: [central standard](https://github.com/Silton-Strategies/agent/blob/f8863b5aca85bf1920b458a09791611892012d56/practice/core/delegation.md).
 This reference is optional; ordinary work does not require access to the private
 practice repository. This repository remains independent.
+
+## Verifying work
+
+Verify command, after `pnpm install --frozen-lockfile`:
+
+```sh
+npm run verify
+```
+
+It runs the same checks as the deploy workflow: the tests, the recipe copy and editorial checks, the build, the built-link, alias and meal-review checks, the recipe validator and the private-metadata check. A pass proves the site builds and the recipe rules hold. It does not judge whether a recipe is good. Use the four-lens critique in `CLAUDE.md` and `npm run culinary-qa` for that. Pull requests run most of these checks in CI only when they touch recipe or build paths.
