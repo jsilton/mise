@@ -29,7 +29,8 @@
     "prebuild": "node scripts/compile-recipe-formulas.mjs --check",
     "export:text": "node scripts/export-text.mjs",
     "export:check": "node scripts/check-exports.mjs",
-    "check:copy": "node ./scripts/check-recipe-copy.mjs"
+    "check:copy": "node ./scripts/check-recipe-copy.mjs",
+    "verify": "npm test && npm run check:copy && npm run editorial-audit && npm run build && node scripts/check-built-links.mjs && node scripts/check-recipe-aliases.mjs && node scripts/check-meal-reviews.mjs && npm run validate-recipes && node scripts/check-paprika-privacy.mjs dist"
   },
   "dependencies": {
     "@astrojs/tailwind": "^6.0.2",
