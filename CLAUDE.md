@@ -309,3 +309,7 @@ npm run format           # Prettier
 For new tasks or an explicitly agreed handoff, read the [Substantial work section
 in AGENTS.md](AGENTS.md#substantial-work). It supplements these culinary standards
 without restarting or reassigning the active recipe campaign.
+
+## Verifying work
+
+Run `npm run verify` before handoff. [AGENTS.md](AGENTS.md#verifying-work) says what it checks and what it does not.
