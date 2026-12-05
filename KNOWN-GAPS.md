@@ -10,7 +10,7 @@ This file lists what the repo knows it does not have: work no one has reviewed, 
 - Four recipes keep hidden legacy nutrition until someone verifies it. `tarragon-potatoes` is a preserved original with no times or servings (`src/data/recipe-preservations.json`). The two playdough craft recipes need a decision on whether they belong.
 - No record shows that the 672 dish photos were checked against their recipes (`src/data/dish-visuals.ts`).
 - Five of nine entries in `src/knowledge/technique-index.json` have no example recipes. `docs/RECIPE_STANDARD.md` says the technique articles still need scientific review.
-- 49 remote branches other than main are not in main's history. Squash merges look the same, so no one has sorted out which still hold work main lacks. One is `agent-search-pilot`, which would route a Cloudflare Worker on `jordansilton.com/.well-known/search`. Whether it was deployed is not known.
+- About 50 remote branches other than main are not in main's history. Squash merges look the same, so no one has sorted out which still hold work main lacks. One is `agent-search-pilot`, which would route a Cloudflare Worker on `jordansilton.com/.well-known/search`. Whether it was deployed is not known.
 
 ## Can't open or verify from here
 
@@ -22,7 +22,7 @@ This file lists what the repo knows it does not have: work no one has reviewed, 
 ## Untested
 
 - Without installed packages, `npm run validate-recipes`, `culinary-qa`, `qa` and the build cannot run. `npm test` passes 66 of 96 results, and all 30 failures are missing packages.
-- CI runs `pnpm test`, the copy and editorial checks, the build, the link, alias and meal-review checks, `validate-recipes` and the private-metadata check. It does not run `culinary-qa`, `qa`, ESLint, Prettier or any browser test. ESLint, Prettier and `lint-recipe` run only in the local pre-commit hook.
+- CI runs `pnpm test`, the copy and editorial checks, the build, the link, alias and meal-review checks and `validate-recipes`. The deploy run on main also checks that private recipe metadata is absent. CI does not run `culinary-qa`, `qa`, ESLint, Prettier or any browser test. ESLint, Prettier and `lint-recipe` run only in the local pre-commit hook.
 - Every push to main deploys to production, and no check visits the live site afterward. `docs/REVIEW_PROGRESS.md` lists mobile and print rendering as unverified.
 - Pull request checks skip changes that touch only `public/`, most of `src/components/`, `src/layouts/`, `src/styles/`, `src/knowledge/`, `src/pages/` outside recipes and meals, `astro.config.mjs` or most of `scripts/`, including scripts every build runs (`.github/workflows/validate-recipes.yml`). Those get their first check in the deploy run on main.
 
