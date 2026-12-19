@@ -27,9 +27,8 @@ This file lists what the repo knows it does not have: work no one has reviewed, 
 
 ## Stale or conflicting docs
 
-- `docs/RECIPE_STANDARD.md` says the user authorizes committing, pushing and deploying verified batches. A direct push to main is refused, so a verified batch reaches production only through a pull request that the user merges. Nothing records whether that grant still stands, and `docs/RECIPE_REVIEW_PIPELINE.md` and `docs/RESOURCE_LIMITED_RELEASE.md` add rules that partly replace it.
+- `docs/RECIPE_REVIEW_PIPELINE.md` and `docs/RESOURCE_LIMITED_RELEASE.md` add release rules that partly replace `docs/RECIPE_STANDARD.md`, and nothing records which still stand.
 - `docs/REVIEW_PROGRESS.md` stacks many "current" checkpoints. The top one counts 651 recipe sources, while the repo has 673. `AGENTS.md` sends agents to that checkpoint.
-- `CONTRIBUTING.md` and `.github/copilot-instructions.md` say to push to main after every build, while the workflows are built around pull requests. `DEPLOYMENT.md` calls continuous deployment future work.
 - `CLAUDE.md`, `CONTRIBUTING.md` and `src/knowledge/TAGGING_GUIDE.md` list difficulty `advanced` and occasion `kids-approved`. `src/lib/tag-vocabulary.mjs` allows neither, so the build rejects both.
 - Contributor docs name a `validate:recipes` script that doesn't exist, an `image:` field the schema rejects, npm commands with no `package-lock.json` (CI uses pnpm) and missing files such as `code-practices.md` and `maillard-note.json`. `.github/copilot-instructions.md` still has Directions written by hand instead of compiled from a `formula`.
 - Recipe counts in `README.md`, `.github/copilot-instructions.md` and `DEPLOYMENT.md` don't match the 673 recipe files. `docs/VISUAL_IDENTITY.md` describes watercolor paintings, but the site uses photos made from image prompts.

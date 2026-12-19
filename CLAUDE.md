@@ -302,7 +302,7 @@ npm run format           # Prettier
 
 - Commit format: `type: brief description` (feat, fix, refactor, docs, chore)
 - Always run `npm run validate-recipes` before committing recipe changes
-- CI/CD deploys on push to main — build failures block deployment
+- Changes reach main only through a pull request that passes the "Recipe validation" check. Work on a branch, open a pull request, and leave the merge to the user. Merging deploys to production, and a failed build blocks the deploy
 
 ## Coordination for new work
 
