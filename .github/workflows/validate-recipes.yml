@@ -5,33 +5,11 @@ permissions:
   issues: write
   pull-requests: write
 
+# Runs on every pull request so main's required check always reports.
+# A path filter would leave docs-only PRs without a result, which blocks
+# the merge once branch protection requires this check.
 on:
   pull_request:
-    paths:
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'src/content/recipes/**'
-      - 'src/content/meals/**'
-      - 'src/pages/recipes/**'
-      - 'src/components/RecipeRedirect.astro'
-      - 'docs/recipe-review-baseline.json'
-      - 'docs/reviews/**'
-      - 'docs/meal-reviews/**'
-      - 'docs/meal-review-baseline.json'
-      - 'scripts/check-meal-reviews.mjs'
-      - 'scripts/check-built-links.mjs'
-      - 'src/pages/meals/**'
-      - 'scripts/check-recipe-aliases.mjs'
-      - 'scripts/validate-recipes.mjs'
-      - 'scripts/check-recipe-copy.mjs'
-      - 'scripts/recipe-editorial.mjs'
-      - 'scripts/tests/**'
-      - 'src/data/**'
-      - 'src/lib/**'
-      - 'src/content/config.ts'
-      - '.github/workflows/validate-recipes.yml'
-      - '.github/workflows/deploy.yml'
 
 jobs:
   validate:

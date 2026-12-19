@@ -14,7 +14,7 @@ This file lists what the repo knows it does not have: work no one has reviewed, 
 
 ## Can't open or verify from here
 
-- The live site at `https://jordansilton.com/mise/` and whether it matches main. GitHub Pages settings, branch protection and past Actions runs.
+- The live site at `https://jordansilton.com/mise/` and whether it matches main. GitHub Pages settings and past Actions runs.
 - Private Paprika data. `.mise/` is not in this checkout, so `npm run pin:paprika -- --check` and `npm run export:paprika` cannot run.
 - 394 outside links on 177 sites in recipes and meals. None were opened, and no check looks for broken outside links.
 - Photo sources. `docs/image-prompts/`, which `src/data/dish-visuals.ts` points to, exists only on image branches. Full-size originals are not in the repo.
@@ -23,8 +23,7 @@ This file lists what the repo knows it does not have: work no one has reviewed, 
 
 - Without installed packages, `npm run validate-recipes`, `culinary-qa`, `qa` and the build cannot run. `npm test` passes 66 of 96 results, and all 30 failures are missing packages.
 - CI runs `pnpm test`, the copy and editorial checks, the build, the link, alias and meal-review checks and `validate-recipes`. The deploy run on main also checks that private recipe metadata is absent. CI does not run `culinary-qa`, `qa`, ESLint, Prettier or any browser test. ESLint, Prettier and `lint-recipe` run only in the local pre-commit hook.
-- Every push to main deploys to production, and no check visits the live site afterward. `docs/REVIEW_PROGRESS.md` lists mobile and print rendering as unverified.
-- Pull request checks skip changes that touch only `public/`, most of `src/components/`, `src/layouts/`, `src/styles/`, `src/knowledge/`, `src/pages/` outside recipes and meals, `astro.config.mjs` or most of `scripts/`, including scripts every build runs (`.github/workflows/validate-recipes.yml`). Those get their first check in the deploy run on main.
+- Every push to main deploys to production, and no check visits the live site afterward. Main has no branch protection, so a direct push skips the pull request check. `docs/REVIEW_PROGRESS.md` lists mobile and print rendering as unverified.
 
 ## Stale or conflicting docs
 
