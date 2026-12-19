@@ -23,11 +23,11 @@ This file lists what the repo knows it does not have: work no one has reviewed, 
 
 - Without installed packages, `npm run validate-recipes`, `culinary-qa`, `qa` and the build cannot run. `npm test` passes 66 of 96 results, and all 30 failures are missing packages.
 - CI runs `pnpm test`, the copy and editorial checks, the build, the link, alias and meal-review checks and `validate-recipes`. The deploy run on main also checks that private recipe metadata is absent. CI does not run `culinary-qa`, `qa`, ESLint, Prettier or any browser test. ESLint, Prettier and `lint-recipe` run only in the local pre-commit hook.
-- Every push to main deploys to production, and no check visits the live site afterward. Main has no branch protection, so a direct push skips the pull request check. `docs/REVIEW_PROGRESS.md` lists mobile and print rendering as unverified.
+- Every push to main deploys to production, and no check visits the live site afterward. A ruleset on main requires the "Recipe validation" check and blocks force pushes and deletion, with no bypass, so changes reach main only through a pull request that passes the check. `docs/REVIEW_PROGRESS.md` lists mobile and print rendering as unverified.
 
 ## Stale or conflicting docs
 
-- `docs/RECIPE_STANDARD.md` says the user authorizes committing, pushing and deploying verified batches. Since a push to main deploys to production, an agent that reads it may deploy without asking. Nothing records whether that grant still stands, and `docs/RECIPE_REVIEW_PIPELINE.md` and `docs/RESOURCE_LIMITED_RELEASE.md` add rules that partly replace it.
+- `docs/RECIPE_STANDARD.md` says the user authorizes committing, pushing and deploying verified batches. A direct push to main is refused, so a verified batch reaches production only through a pull request that the user merges. Nothing records whether that grant still stands, and `docs/RECIPE_REVIEW_PIPELINE.md` and `docs/RESOURCE_LIMITED_RELEASE.md` add rules that partly replace it.
 - `docs/REVIEW_PROGRESS.md` stacks many "current" checkpoints. The top one counts 651 recipe sources, while the repo has 673. `AGENTS.md` sends agents to that checkpoint.
 - `CONTRIBUTING.md` and `.github/copilot-instructions.md` say to push to main after every build, while the workflows are built around pull requests. `DEPLOYMENT.md` calls continuous deployment future work.
 - `CLAUDE.md`, `CONTRIBUTING.md` and `src/knowledge/TAGGING_GUIDE.md` list difficulty `advanced` and occasion `kids-approved`. `src/lib/tag-vocabulary.mjs` allows neither, so the build rejects both.
