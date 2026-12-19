@@ -20,10 +20,12 @@ npm run validate-recipes
 ### Before deployment (required sequence)
 
 ```bash
-npm run qa && npm run build && git add -A && git commit -m "message" && git push
+npm run qa && npm run build && git add -A && git commit -m "message" && git push -u origin your-branch-name
 ```
 
-**Never leave changes uncommitted**—CI/CD deploys on push. Build failures block deployment.
+Then open a pull request into main.
+
+**Never leave changes uncommitted.** Main accepts changes only through a pull request that passes the "Recipe validation" check. The user merges, merging deploys to production, and build failures block deployment.
 
 ### Adding a New Recipe
 

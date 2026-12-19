@@ -66,7 +66,7 @@ Newly authored recipes are tracked in the register separately from the original 
 
 ## Batch publication and delegation
 
-The user authorizes committing, pushing and deploying coherent verified batches throughout the project. Do not wait for the full collection. Give parallel reviewers bounded recipes and relationships, require source evidence and individual decisions, and evaluate their complete proposals before integration. Proposal files alone do not count as completed reviews. Verify local checks and the resulting production deployment for every release.
+The user authorizes committing coherent verified batches to a branch and opening a pull request for each one throughout the project. Main accepts changes only through a pull request that passes the "Recipe validation" check, and the user merges it. Merging deploys to production. Do not wait for the full collection. Give parallel reviewers bounded recipes and relationships, require source evidence and individual decisions, and evaluate their complete proposals before integration. Proposal files alone do not count as completed reviews. Verify local checks before opening each pull request, and verify the production deployment after the user merges it.
 
 ## Meal names and household preferences
 

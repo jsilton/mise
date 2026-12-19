@@ -146,14 +146,16 @@ More details about what changed and why."
 npm run build
 
 # 2. This generates /dist/ directory
-# 3. Commit changes:
+# 3. Commit changes on a branch:
+git switch -c your-branch-name
 git add .
 git commit -m "build: production build for deployment"
 
-# 4. Push to repository
-git push origin main
+# 4. Push the branch and open a pull request into main
+git push -u origin your-branch-name
 
-# 5. Hosting platform automatically deploys from main branch
+# 5. After the "Recipe validation" check passes and the user merges,
+#    the deploy workflow publishes main to GitHub Pages
 ```
 
 ### For Direct Server Deployment
@@ -293,14 +295,12 @@ npm run build
 - Deploy after: new components, major refactors, new recipe collections
 - Always test before deploying
 
-### Future: Continuous Deployment
+### Continuous Deployment
 
-When ready, configure CI/CD pipeline:
-
-1. Push to main
-2. GitHub Actions runs: `npm run qa` && `npm run build`
-3. If tests pass, automatically deploys to production
-4. Rollback available for quick reversion
+1. A pull request into main runs the "Recipe validation" check
+2. The user merges once the check passes. Main refuses direct pushes
+3. The deploy workflow runs its checks and publishes to GitHub Pages
+4. To roll back, open a pull request that reverts the change
 
 ---
 

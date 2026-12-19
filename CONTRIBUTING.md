@@ -16,18 +16,23 @@ This document defines the operational mandates and best practices for working on
 # 1. Verify changes work
 npm run build
 
-# 2. If build succeeds, immediately commit and push
+# 2. If the build succeeds, commit on a branch and push the branch
+git switch -c your-branch-name
 git add -A
 git commit -m "Clear, descriptive commit message"
-git push origin main
+git push -u origin your-branch-name
+
+# 3. Open a pull request into main
 ```
 
+Main accepts changes only through a pull request that passes the "Recipe validation" check. The user merges, and merging deploys to production.
+
 - **Atomic Commits:** Create small, focused commits with descriptive messages (e.g., "Fix: YAML escaping", "Feat: Add nutrition parser").
-- **Push Immediately:** Push to `origin` immediately after completing a logical unit of work. Do not accumulate large stacks of unpushed commits.
-- **Never Skip Commit:** After a successful build, ALWAYS commit and push. This ensures GitHub Actions deploys changes immediately.
+- **Push Your Branch Promptly:** Push your branch and open a pull request after completing a logical unit of work. Do not accumulate large stacks of unpushed commits.
+- **Never Skip Commit:** After a successful build, commit and push your branch so the pull request check runs.
 - **Clean Workspace:** Delete temporary scripts, logs, or debug files before committing.
 
-**Why this matters:** Changes only deploy when pushed to GitHub. A successful local build means nothing if the code isn't committed.
+**Why this matters:** Changes deploy only after their pull request passes its check and is merged. A successful local build means nothing if the code isn't committed.
 
 ## 3. Code Quality & Formatting
 
