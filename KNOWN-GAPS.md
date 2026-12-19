@@ -24,7 +24,7 @@ This file lists what the repo knows it does not have: work no one has reviewed, 
 - Without installed packages, `npm run validate-recipes`, `culinary-qa`, `qa` and the build cannot run. `npm test` passes 66 of 96 results, and all 30 failures are missing packages.
 - CI runs `pnpm test`, the copy and editorial checks, the build, the link, alias and meal-review checks and `validate-recipes`. The deploy run on main also checks that private recipe metadata is absent. CI does not run `culinary-qa`, `qa`, ESLint, Prettier or any browser test. ESLint, Prettier and `lint-recipe` run only in the local pre-commit hook.
 - Every push to main deploys to production, and no check visits the live site afterward. `docs/REVIEW_PROGRESS.md` lists mobile and print rendering as unverified.
-- Pull request checks skip changes that touch only `public/`, most of `src/components/`, `src/layouts/`, `src/styles/`, `src/knowledge/`, `src/pages/` outside recipes and meals, `astro.config.mjs` or most of `scripts/`, including scripts every build runs (`.github/workflows/validate-recipes.yml`). Those get their first check in the deploy run on main.
+- Main has no branch protection, so a direct push to main deploys without a passing pull request check.
 
 ## Stale or conflicting docs
 
