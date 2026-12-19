@@ -27,7 +27,7 @@ This file lists what the repo knows it does not have: work no one has reviewed, 
 
 ## Stale or conflicting docs
 
-- `docs/RECIPE_STANDARD.md` says the user authorizes committing, pushing and deploying verified batches. A direct push to main is now refused, so a verified batch reaches production only through a pull request that the user merges. Nothing records whether that grant still stands, and `docs/RECIPE_REVIEW_PIPELINE.md` and `docs/RESOURCE_LIMITED_RELEASE.md` add rules that partly replace it.
+- `docs/RECIPE_STANDARD.md` says the user authorizes committing, pushing and deploying verified batches. A direct push to main is refused, so a verified batch reaches production only through a pull request that the user merges. Nothing records whether that grant still stands, and `docs/RECIPE_REVIEW_PIPELINE.md` and `docs/RESOURCE_LIMITED_RELEASE.md` add rules that partly replace it.
 - `docs/REVIEW_PROGRESS.md` stacks many "current" checkpoints. The top one counts 651 recipe sources, while the repo has 673. `AGENTS.md` sends agents to that checkpoint.
 - `CONTRIBUTING.md` and `.github/copilot-instructions.md` say to push to main after every build, while the workflows are built around pull requests. `DEPLOYMENT.md` calls continuous deployment future work.
 - `CLAUDE.md`, `CONTRIBUTING.md` and `src/knowledge/TAGGING_GUIDE.md` list difficulty `advanced` and occasion `kids-approved`. `src/lib/tag-vocabulary.mjs` allows neither, so the build rejects both.
