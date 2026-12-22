@@ -157,6 +157,14 @@ export function elapsedMinutes(value) {
  * is left out, because the stated minutes are known to be short of the full time.
  */
 export function timeToISODuration(value, { ranges = true } = {}) {
+  // An explicit zero is meaningful for structured data (e.g. a no-cook sauce).
+  // Keep missing, ambiguous, per-batch and open-ended times distinct from zero.
+  if (
+    typeof value === 'string' &&
+    /^0(?:\.0+)?\s*(?:days?|hours?|hrs?|h|minutes?|mins?)$/i.test(value.trim())
+  ) {
+    return 'PT0M';
+  }
   const parsed = parseTime(value);
   if (!parsed?.minutes || parsed.open) return undefined;
   if (!ranges && parsed.minMinutes !== parsed.minutes) return undefined;
