@@ -93,6 +93,28 @@ test('JSON-LD durations are ISO 8601 and cover the full elapsed time (S046)', ()
   );
 });
 
+test('explicit zero cooking time is retained in Recipe JSON-LD without guessing omitted times', () => {
+  assert.equal(timeToISODuration('0 min', { ranges: false }), 'PT0M');
+  assert.equal(timeToISODuration('0 minutes'), 'PT0M');
+  for (const value of [undefined, null, '', '0 min plus cooling', '0 min per batch']) {
+    assert.equal(timeToISODuration(value, { ranges: false }), undefined);
+  }
+  // Preserve the established display/elapsed parser's no-time behavior.
+  assert.equal(parseTime('0 min'), null);
+  const noCook = recipes.filter(({ data }) => /^0 min$/i.test(data.cookTime || ''));
+  assert.ok(noCook.length > 0);
+  for (const { slug, data, content } of noCook) {
+    const schema = buildRecipeSchema(data, content, `https://jordansilton.com/mise/recipes/${slug}/`);
+    assert.equal(schema.cookTime, 'PT0M', slug);
+  }
+  // Keep the provenances of the original, non-normalizable batch times and ranges intact.
+  for (const slug of ['tarragon-potatoes', 'snickerdoodles', 'cranberry-crunch']) {
+    const { data, content } = recipes.find((recipe) => recipe.slug === slug);
+    const schema = buildRecipeSchema(data, content, `https://jordansilton.com/mise/recipes/${slug}/`);
+    assert.equal(schema.cookTime, undefined, slug);
+  }
+});
+
 test('every recipe totalTime parses and bands, and reaches JSON-LD unless its wait has no number', () => {
   const unparsed = [];
   for (const { slug, data, content } of recipes) {
