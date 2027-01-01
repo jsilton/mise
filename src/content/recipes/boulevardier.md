@@ -1,6 +1,8 @@
 ---
 miseId: 2dcf81dc-bfd6-4460-ac6d-7a19590362ac
 title: Boulevardier
+source: Modern proportions verified against the International Bartenders Association
+sourceUrl: 'https://iba-world.com/iba-cocktail/boulevardier/'
 prepTime: 5 min
 cookTime: 0 min
 totalTime: 5 min
